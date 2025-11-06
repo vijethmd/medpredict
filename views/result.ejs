@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results - MedPredict</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #f94144;
+            --light: #f8f9fa;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .result-header {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            border-radius: 20px 20px 0 0;
+            color: white;
+        }
+        
+        .symptom-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            border: none;
+        }
+        
+        .confidence-badge {
+            border-radius: 15px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .severity-indicator {
+            border-radius: 15px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .prediction-card {
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border: 1px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .recommendation-item {
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            border-left: 3px solid #4cc9f0;
+            background: #f8f9fa;
+        }
+        
+        .alternative-card {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            padding: 1.25rem;
+            height: 100%;
+        }
+        
+        .progress {
+            border-radius: 10px;
+            background: #e9ecef;
+        }
+        
+        .progress-bar {
+            border-radius: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            border: none;
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3a0ca3 0%, #4361ee 100%);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-outline-primary {
+            border-radius: 12px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border: 2px solid #4361ee;
+            color: #4361ee;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: #4361ee;
+            color: white;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <!-- Header -->
+        <div class="text-center mb-4">
+            <div class="mb-4">
+                <i class="fas fa-file-medical-alt display-1 text-primary"></i>
+            </div>
+            <h1 class="display-5 fw-bold text-dark mb-2">Analysis Complete</h1>
+            <p class="lead text-muted">AI-powered symptom analysis results</p>
+        </div>
+
+        <!-- Main Results Card -->
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card mb-4">
+                    <div class="result-header text-center py-4">
+                        <h2 class="h3 mb-0 fw-bold">
+                            <i class="fas fa-diagnoses me-2"></i>
+                            Prediction Results
+                        </h2>
+                    </div>
+                    
+                    <div class="card-body p-4 p-md-5">
+                        <!-- Original Symptoms -->
+                        <div class="mb-4">
+                            <h5 class="fw-semibold text-primary mb-3">
+                                <i class="fas fa-comment-dots me-2"></i>
+                                Your Symptom Description
+                            </h5>
+                            <div class="p-3 bg-light rounded-3 border">
+                                <p class="mb-0 text-dark">"<%= symptoms %>"</p>
+                            </div>
+                        </div>
+
+                        <!-- Identified Symptoms -->
+                        <div class="mb-4">
+                            <h5 class="fw-semibold text-primary mb-3">
+                                <i class="fas fa-list-ul me-2"></i>
+                                Identified Symptoms
+                            </h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                <% symptomsList.forEach(symptom => { %>
+                                    <span class="symptom-badge">
+                                        <i class="fas fa-plus-circle me-1"></i>
+                                        <%= symptom %>
+                                    </span>
+                                <% }); %>
+                            </div>
+                        </div>
+
+                        <!-- Main Prediction -->
+                        <div class="prediction-card p-4 mb-4">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h4 class="fw-bold text-dark mb-2">
+                                        <i class="fas fa-stethoscope me-2 text-primary"></i>
+                                        Predicted Condition
+                                    </h4>
+                                    <h3 class="text-primary fw-bold mb-3"><%= prediction %></h3>
+                                    <p class="text-muted mb-0">Based on analysis of your described symptoms</p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <div class="d-flex flex-column align-items-end gap-2">
+                                        <span class="confidence-badge bg-primary text-white">
+                                            <i class="fas fa-chart-line me-1"></i>
+                                            <%= confidence %> Confidence
+                                        </span>
+                                        <span class="severity-indicator bg-<%= severity === 'high' ? 'danger' : severity === 'moderate' ? 'warning' : 'success' %> text-white">
+                                            <i class="fas fa-thermometer-half me-1"></i>
+                                            <%= severity %> severity
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Alternative Predictions -->
+                        <% if (topPredictions && topPredictions.length > 1) { %>
+                        <div class="mb-4">
+                            <h5 class="fw-semibold text-primary mb-3">
+                                <i class="fas fa-clipboard-list me-2"></i>
+                                Other Possible Conditions
+                            </h5>
+                            <div class="row g-3">
+                                <% topPredictions.forEach((pred, index) => { %>
+                                    <% if (pred.disease !== prediction) { %>
+                                    <div class="col-md-6">
+                                        <div class="alternative-card">
+                                            <h6 class="fw-semibold mb-2 text-dark"><%= pred.disease %></h6>
+                                            <div class="progress mb-2">
+                                                <div class="progress-bar bg-warning" 
+                                                     style="width: <%= Math.round(pred.confidence * 100) %>%">
+                                                </div>
+                                            </div>
+                                            <small class="text-muted">
+                                                <%= Math.round(pred.confidence * 100) %>% confidence
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <% } %>
+                                <% }); %>
+                            </div>
+                        </div>
+                        <% } %>
+
+                        <!-- Recommendations -->
+                        <div class="mb-4">
+                            <h5 class="fw-semibold text-primary mb-3">
+                                <i class="fas fa-hand-holding-medical me-2"></i>
+                                Recommended Actions
+                            </h5>
+                            <div class="list-group">
+                                <% recommendations.forEach(rec => { %>
+                                    <div class="recommendation-item list-group-item">
+                                        <i class="fas fa-check-circle text-success me-2"></i>
+                                        <%= rec %>
+                                    </div>
+                                <% }); %>
+                            </div>
+                        </div>
+
+                        <!-- Important Notice -->
+                        <div class="alert alert-warning rounded-3">
+                            <div class="d-flex">
+                                <i class="fas fa-exclamation-triangle text-warning me-3 fs-5 mt-1"></i>
+                                <div>
+                                    <h6 class="alert-heading fw-bold mb-2">Important Medical Notice</h6>
+                                    <p class="mb-0">
+                                        This AI-powered analysis is for informational purposes only and is not a substitute for professional medical advice, diagnosis, or treatment. Always seek the advice of qualified healthcare providers with any questions you may have regarding medical conditions.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="/" class="btn btn-outline-primary btn-lg me-2">
+                                <i class="fas fa-redo me-2"></i>
+                                Analyze New Symptoms
+                            </a>
+                            <button class="btn btn-primary btn-lg" onclick="window.print()">
+                                <i class="fas fa-print me-2"></i>
+                                Print Results
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

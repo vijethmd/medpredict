@@ -1,0 +1,24 @@
+{
+  "name": "predictai",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "compromise": "^14.14.4",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "natural": "^8.1.0",
+    "node-nlp": "^5.0.0-alpha.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
